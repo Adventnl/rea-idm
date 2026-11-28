@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Slipstream",
+  "version": "1.0.0",
+  "description": "Send download links and media to Slipstream.",
+  "permissions": ["contextMenus", "nativeMessaging", "storage", "activeTab", "scripting", "webRequest"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "optional_permissions": ["cookies"],
+  "action": { "default_title": "Slipstream", "default_popup": "popup.html" },
+  "background": { "scripts": ["background.js"], "persistent": false },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["safari_capture.js"]
+  }]
+}

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Slipstream",
+  "version": "1.0.0",
+  "description": "Send downloads and media to Slipstream.",
+  "permissions": [
+    "contextMenus",
+    "downloads",
+    "nativeMessaging",
+    "storage",
+    "activeTab",
+    "scripting",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Slipstream",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5I1EONthngKTAHg9VOms1Kn+PixZWuZiylg34gL/C4c3s1w4pjyrGb6qcOk/Xr5HGpOsa9+Vly3+L71e6k4Z+4TRuzProiyFkuifDfQfdWFdUZBzYMguPgxjOvKB1A6A0Lu7mnKP//lFv/HL9eqgw9czfery3PGx3PrsSZdI7SCdpNi5lGm7YguSxxUVwuffV+GgEBirI3Mt/n8t1TNi3zPrVyuu0iMMnUapf4cbYY3+FZv/NIgicMfzq8DkRHgbIEmCk51+FSL2CBAuN1knsAkULChb5Lfepsergv89BnalsiSgunDZERWW85RfD2dBmUaQGkPDDAHzYKlSLJSQFwIDAQAB",
+  "optional_permissions": [
+    "cookies"
+  ]
+}

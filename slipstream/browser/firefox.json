@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Slipstream",
+  "version": "1.0.0",
+  "description": "Send downloads and media to Slipstream.",
+  "permissions": [
+    "contextMenus",
+    "downloads",
+    "nativeMessaging",
+    "storage",
+    "activeTab",
+    "scripting",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Slipstream",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "downloads@slipstream.local"
+    }
+  },
+  "optional_permissions": [
+    "cookies"
+  ]
+}

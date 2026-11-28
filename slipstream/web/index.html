@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Slipstream</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/language.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 28 28"><path d="M8 5h11l-4 6h6L10 23l2.5-8H6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="files" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16m-11 5h6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.4 2.5 4.6-5"/></symbol>
+    <symbol id="error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8.5V12m0 3.5v.1"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M5 7h14M5 17h14"/><circle cx="9" cy="7" r="2" fill="var(--sidebar, white)"/><circle cx="15" cy="17" r="2" fill="var(--sidebar, white)"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 5h6m-6 4h4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3m2 0-1 13H8L7 7m3 4v5m4-5v5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M5 10a7 7 0 1 1 1 7M5 5v5h5"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="stop-all" viewBox="0 0 24 24"><rect x="7" y="4" width="13" height="13" rx="2"/><path d="M16 20H6a2 2 0 0 1-2-2V8m7 1h5v4h-5z"/></symbol>
+    <symbol id="clear" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3m2 0-1 13H8L7 7m3 6 1.6 1.5L14 12"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><rect x="7" y="4" width="13" height="13" rx="2"/><path d="M17 20H6a2 2 0 0 1-2-2V8m7 2h5m-5 3h5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.5" ry="8"/><path d="M4 12h16"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M13 5v4C7 9 4 13 4 19c3-3 5-4 9-4v4l7-7z"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="archive" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="12" rx="1.5"/><rect x="4" y="4" width="16" height="4" rx="1"/><path d="M10 12h4"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M9 9l10-2"/><ellipse cx="6.5" cy="18" rx="2.5" ry="2"/><ellipse cx="16.5" cy="16" rx="2.5" ry="2"/></symbol>
+    <symbol id="program" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m8 10 2 2-2 2m5 0h3"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 16 4-3 3 3 3-5 4 5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m6 0v6H5V7h6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark"><svg><use href="#logo"/></svg></span><span>Slipstream</span></div>
+    <nav class="menu-bar" aria-label="Application menu">
+      <details><summary>File</summary><div class="menu">
+        <button type="button" data-command="add">Add URL <kbd>Alt+N</kbd></button>
+        <button type="button" data-command="batch">Add multiple URLs</button>
+        <button type="button" data-command="download-all">Download all links</button>
+        <button type="button" data-command="folder">Open download folder</button>
+      </div></details>
+      <details><summary>Downloads</summary><div class="menu">
+        <button type="button" data-command="resume" disabled>Resume</button>
+        <button type="button" data-command="stop" disabled>Stop</button>
+        <button type="button" data-command="open" disabled>Open file</button>
+        <button type="button" data-command="reveal" disabled>Show in folder</button>
+        <button type="button" data-command="details" disabled>Transfer details</button>
+      </div></details>
+      <details><summary>View</summary><div class="menu">
+        <button type="button" data-command="appearance">Customize interface</button>
+        <button type="button" data-command="toggle-categories">Toggle categories</button>
+      </div></details>
+      <details><summary>Help</summary><div class="menu">
+        <button type="button" data-command="setup">Browser setup</button>
+        <button type="button" data-command="updates">Check for updates</button>
+        <button type="button" data-command="share">Tell a friend</button>
+      </div></details>
+    </nav>
+    <button class="icon-button header-settings" type="button" data-command="appearance" title="Appearance" aria-label="Appearance"><svg><use href="#settings"/></svg></button>
+  </header>
+
+  <div class="toolbar-frame">
+    <div class="toolbar" id="toolbar" role="group" aria-label="Download actions"></div>
+    <details class="toolbar-more"><summary>More <svg><use href="#chevron"/></svg></summary><div class="menu" id="more-actions"></div></details>
+  </div>
+  <div class="workspace" id="workspace">
+    <aside class="categories" id="categories" aria-label="Categories">
+      <div class="category-header"><h2>Categories</h2><button class="icon-button" type="button" data-command="toggle-categories" title="Hide categories" aria-label="Hide categories"><svg><use href="#close"/></svg></button></div>
+      <nav id="views" aria-label="Download categories"></nav>
+      <button class="icon-button category-more" type="button" data-command="next-categories" aria-label="Scroll categories" title="Scroll categories"><svg><use href="#arrow"/></svg></button>
+      <button type="button" class="category-footer" data-command="folder"><svg><use href="#folder"/></svg><span>Download folder</span><svg class="external"><use href="#external"/></svg></button>
+    </aside>
+    <main id="main">
+      <div class="list-header">
+        <div class="list-title"><h1 id="title">All downloads</h1><span id="view-count"></span></div>
+        <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Search downloads" aria-label="Search downloads" autocomplete="off"></label>
+      </div>
+      <div class="table-scroll" id="table-scroll">
+        <table aria-label="Downloads"><thead><tr id="columns"></tr></thead><tbody id="download-rows"></tbody></table>
+        <div id="empty" class="empty" hidden>
+          <span class="empty-icon"><svg><use href="#down"/></svg></span>
+          <strong id="empty-title">No downloads yet</strong>
+          <p id="empty-description">Add a URL or drop a link here.</p>
+          <button class="button" type="button" data-command="add"><svg><use href="#plus"/></svg>Add URL</button>
+        </div>
+      </div>
+      <section id="inspector" class="inspector" aria-labelledby="transfer-heading" hidden>
+        <header><div><svg><use href="#file"/></svg><h2 id="transfer-heading"></h2></div><button type="button" class="icon-button" data-command="close-inspector" aria-label="Close transfer details" title="Close transfer details"><svg><use href="#close"/></svg></button></header>
+        <div class="inspector-tabs" role="group" aria-label="Transfer settings">
+          <button type="button" data-tab="status" aria-pressed="true">Download status</button>
+          <button type="button" data-tab="speed" aria-pressed="false">Speed limiter</button>
+          <button type="button" data-tab="completion" aria-pressed="false">On completion</button>
+        </div>
+        <div data-tab-panel="status" class="transfer-status">
+          <p class="transfer-url" id="transfer-url"></p>
+          <dl id="transfer-stats"></dl>
+          <progress id="transfer-progress" max="100" value="0" aria-label="Download progress"></progress>
+          <p id="transfer-error" class="form-error" hidden></p>
+          <dl id="transfer-extra" hidden></dl>
+        </div>
+        <form data-tab-panel="speed" id="speed-form" hidden>
+          <label>Speed limit (KiB/s)<input name="rate_limit" type="number" min="0" max="2000000" required></label>
+          <small>Enter 0 to use the global setting.</small><button class="button" type="submit">Apply</button>
+        </form>
+        <form data-tab-panel="completion" id="completion-form" hidden>
+          <label>When this download finishes<select name="completion" class="completion-options"></select></label>
+          <button class="button" type="submit">Apply</button>
+        </form>
+        <div class="inspector-footer">
+          <button type="button" class="button" data-command="more-details" aria-expanded="false">Show details</button>
+          <div>
+            <button type="button" class="button" data-command="open" disabled>Open file</button>
+            <button type="button" class="button" data-command="reveal" disabled>Show in folder</button>
+            <button type="button" class="button" data-command="edit-job">Properties</button>
+            <button type="button" class="button" data-command="stop" disabled>Stop</button>
+            <button type="button" class="button primary" data-command="resume" disabled>Resume</button>
+            <button type="button" class="button" data-command="cancel-transfer">Cancel</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="status-bar"><span id="summary">Connecting…</span><span id="notice" class="notice" role="status" hidden></span><span id="overall-speed"></span></footer>
+  <div class="drop-target" id="drop-target" hidden><span>Drop links to add downloads</span></div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-heading"><h2 id="dialog-title"></h2><button class="icon-button" type="button" data-command="close-dialog" title="Close" aria-label="Close"><svg><use href="#close"/></svg></button></header>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

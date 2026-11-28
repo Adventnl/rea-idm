@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Slipstream</title>
+<style>
+  :root { color-scheme: light dark; font: 13px system-ui; }
+  body { width: 290px; margin: 14px; }
+  h1 { font-size: 16px; margin: 0 0 12px; }
+  label, button { display: block; margin: 8px 0; }
+  button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+<h1>Slipstream</h1>
+<label><input id="automatic" type="checkbox"> Handle browser downloads</label>
+<label><input id="cookies" type="checkbox"> Use browser cookies for signed-in downloads</label>
+<div id="media"></div>
+<p id="status" role="status"></p>
+<script src="popup.js"></script>
+</html>
